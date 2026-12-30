@@ -122,7 +122,7 @@ services:
       retries: 15
       start_period: 40s
     logging: *default-logging
-    networks: [internal]
+    networks: [internal, supabase_net]
 
 
   # Worker 24/7 do agent-engine (fusão Vendaval) — cérebro do agente SDR.
@@ -243,6 +243,7 @@ services:
       SUPABASE_DB_ADMIN_URL: ""
     networks:
       - internal
+      - supabase_net
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:8787/healthz"]
       interval: 30s
@@ -758,3 +759,7 @@ networks:
     driver: bridge
   caddy-sites:
     driver: bridge
+
+  supabase_net:
+    external: true
+    name: jfxwccivii3sen2rglkadwzl
