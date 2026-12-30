@@ -706,6 +706,7 @@ services:
     networks: [internal]
 
   caddy:
+    profiles: ["caddy-nao-usado-com-proxy-externo"]
     # Endurecimento (defesa em profundidade): nada aqui precisa ganhar privilégio
     # depois de iniciado — e é por aí que um processo comprometido sobe de dono.
     # `no-new-privileges` bloqueia setuid/setgid e file-capability no exec.
